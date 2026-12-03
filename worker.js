@@ -355,6 +355,7 @@ function info(origin) {
       caution: { en: "Caution alert", zh: "注意提醒", ko: "유의 촉구" },
       other: { en: "Other trade notice", zh: "其他交易公告", ko: "기타" },
     },
+    source_code: "https://github.com/flowlabassit-lgtm/korea-listing-signals",
     disclaimer: "Data parsed from public Upbit announcements; not affiliated with Upbit/Dunamu. Not investment advice. 数据来自 Upbit 公开公告，与 Upbit/Dunamu 无关，不构成投资建议。",
   };
 }
@@ -415,7 +416,7 @@ function llms(origin) {
 
 > ${i.summary}
 
-Pay per call with x402 (USDC on Base, payTo ${PAY_TO}). No API key, no signup.
+Pay per call with x402 (USDC on Base, payTo ${PAY_TO}). No API key, no signup. Source: ${i.source_code}. Free MCP: ${origin}/mcp
 
 ## Endpoints
 ${Object.entries(ROUTES).map(([p, r]) => `- GET ${origin}${p} — ${Number(r.price) / 1e6} USDC. ${r.description}${Object.keys(r.query).length ? ` Query: ${Object.entries(r.query).map(([k, v]) => `${k} (${v.description})`).join("; ")}.` : ""}`).join("\n")}
